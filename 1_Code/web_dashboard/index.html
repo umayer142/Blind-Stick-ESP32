@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Blind Stick</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<form id="login" class="login" hidden>
+  <h1>Blind Stick</h1>
+  <p data-t="loginText"></p>
+  <label><span data-t="password"></span><input id="pw" type="password" autocomplete="current-password" required></label>
+  <button class="btn primary" data-t="signIn"></button>
+  <p id="loginErr" class="err" role="alert"></p>
+</form>
+
+<div id="app" hidden>
+  <header>
+    <div class="brand"><strong id="name">Blind Stick</strong><span id="online" class="pill"></span><span id="demo" class="pill demo" data-t="demo" hidden></span></div>
+    <nav role="tablist">
+      <button role="tab" data-view="live" data-t="live"></button>
+      <button role="tab" data-view="history" data-t="history"></button>
+      <button role="tab" data-view="settings" data-t="settings"></button>
+    </nav>
+    <div class="tools"><button id="lang" class="btn"></button><button id="logout" class="btn" data-t="signOut"></button></div>
+  </header>
+
+  <section id="sos" class="sos" role="alert" hidden>
+    <div><h2 data-t="sosTitle"></h2><p id="sosText"></p></div>
+    <div class="row"><a id="sosMap" class="btn light" target="_blank" rel="noopener" data-t="directions"></a><button id="ack" class="btn light solid" data-t="ackBtn"></button></div>
+  </section>
+
+  <main id="live" class="view">
+    <div class="live">
+      <section class="panel mapbox">
+        <div id="map"></div>
+        <div id="nofix" class="nofix" hidden></div>
+        <dl id="gps" class="gps"></dl>
+      </section>
+      <aside>
+        <section id="state" class="panel state" role="status"><h2 id="stateText"></h2><p id="stateSub"></p></section>
+        <section class="panel">
+          <h3 data-t="sensors"></h3>
+          <ul id="sensors" class="list"></ul>
+        </section>
+        <section class="panel">
+          <h3 data-t="actions"></h3>
+          <button id="ring" class="btn wide" data-t="ring"></button>
+          <button id="notif" class="btn wide" data-t="enableAlerts"></button>
+          <p id="actionMsg" class="hint" aria-live="polite"></p>
+        </section>
+      </aside>
+      <section class="panel chartbox">
+        <h3 data-t="frontChart"></h3>
+        <div id="line" class="chart"></div>
+      </section>
+      <section class="panel">
+        <h3 data-t="recent"></h3>
+        <ul id="recent" class="events"></ul>
+      </section>
+    </div>
+  </main>
+
+  <main id="history" class="view" hidden>
+    <div class="filters"><label><span data-t="day"></span> <input id="day" type="date"></label>
+      <a id="csvT" class="btn" data-t="csvData"></a><a id="csvE" class="btn" data-t="csvEvents"></a></div>
+    <dl id="stats" class="stats"></dl>
+    <div class="hist">
+      <section class="panel mapbox"><h3 data-t="route"></h3><div id="map2"></div></section>
+      <section class="panel"><h3 data-t="perHour"></h3><div id="legend" class="legend"></div><div id="bars" class="chart"></div></section>
+      <section class="panel full"><h3 data-t="allEvents"></h3><div class="scroll"><table><thead><tr><th data-t="time"></th><th data-t="event"></th><th data-t="place"></th><th data-t="details"></th></tr></thead><tbody id="evRows"></tbody></table></div></section>
+    </div>
+  </main>
+
+  <main id="settings" class="view" hidden>
+    <form id="setForm" class="set">
+      <section class="panel"><h3 data-t="warnings"></h3><div id="fields"></div></section>
+      <section class="panel"><h3 data-t="zone"></h3>
+        <p class="hint" data-t="zoneHint"></p>
+        <label class="check"><input type="checkbox" name="zone_on"> <span data-t="zoneOn"></span></label>
+        <div id="map3"></div>
+        <label class="field"><span data-t="radius"></span><input name="zone_r" type="number" min="30" max="20000" step="10" required></label>
+        <button type="button" id="zoneHere" class="btn" data-t="zoneHere"></button>
+      </section>
+      <div class="save"><button class="btn primary" data-t="save"></button><span id="saveMsg" aria-live="polite"></span></div>
+    </form>
+  </main>
+</div>
+<div id="tip" class="tip" hidden></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="text.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
